@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* dark variant support */
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------
+✅ COLOR SYSTEM FROM YOUR OLD CONFIG
+------------------------------*/
+:root {
+  --background: 210 100% 97%;
+  --foreground: 210 40% 10%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 210 40% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 210 40% 10%;
+
+  --primary: 186 100% 42%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 210 20% 92%;
+  --secondary-foreground: 210 40% 10%;
+
+  --muted: 210 20% 92%;
+  --muted-foreground: 210 15% 45%;
+
+  --accent: 186 80% 55%;
+  --accent-foreground: 0 0% 100%;
+
+  --success: 142 76% 36%;
+  --success-foreground: 0 0% 100%;
+
+  --warning: 25 95% 53%;
+  --warning-foreground: 0 0% 100%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 210 20% 88%;
+  --input: 210 20% 88%;
+  --ring: 186 100% 42%;
+
+  --radius: 0.75rem;
+
+  --gradient-game: linear-gradient(135deg, hsl(186 100% 42%) 0%, hsl(186 80% 55%) 100%);
+  --gradient-bg: linear-gradient(180deg, hsl(210 100% 97%) 0%, hsl(186 30% 95%) 100%);
+
+  --shadow-card: 0 4px 20px -2px hsl(186 100% 42% / 0.1);
+  --shadow-glow: 0 0 40px hsl(186 100% 42% / 0.2);
+
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+.dark {
+  --background: 210 30% 8%;
+  --foreground: 210 20% 95%;
+
+  --card: 210 25% 12%;
+  --card-foreground: 210 20% 95%;
+
+  --popover: 210 25% 12%;
+  --popover-foreground: 210 20% 95%;
+
+  --primary: 186 100% 50%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 210 20% 18%;
+  --secondary-foreground: 210 20% 95%;
+
+  --muted: 210 20% 18%;
+  --muted-foreground: 210 15% 60%;
+
+  --accent: 186 80% 55%;
+  --accent-foreground: 0 0% 100%;
+
+  --success: 142 70% 45%;
+  --success-foreground: 0 0% 100%;
+
+  --warning: 25 95% 53%;
+  --warning-foreground: 0 0% 100%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 210 20% 20%;
+  --input: 210 20% 20%;
+  --ring: 186 100% 50%;
+
+  --gradient-game: linear-gradient(135deg, hsl(186 100% 50%) 0%, hsl(186 80% 60%) 100%);
+  --gradient-bg: linear-gradient(180deg, hsl(210 30% 8%) 0%, hsl(186 30% 12%) 100%);
+
+  --shadow-card: 0 4px 20px -2px hsl(186 100% 50% / 0.2);
+  --shadow-glow: 0 0 40px hsl(186 100% 50% / 0.3);
+
+  --sidebar-background: 240 5.9% 10%;
+  --sidebar-foreground: 240 4.8% 95.9%;
+  --sidebar-primary: 224.3 76.3% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 240 4.8% 95.9%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+/* ------------------------------
+✅ TAILWIND v4 THEME BINDINGS
+------------------------------*/
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-secondary: hsl(var(--secondary));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-destructive: hsl(var(--destructive));
+  --radius-lg: var(--radius);
+}
+
+/* ------------------------------
+✅ BASE & GLOBAL STYLES
+------------------------------*/
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground min-h-screen;
+    background: var(--gradient-bg);
+  }
+}
+
+/* ------------------------------
+✅ UTILITIES & ANIMATIONS
+------------------------------*/
+@layer utilities {
+  .animate-shake {
+    animation: shake .5s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  .animate-bounce-in {
+    animation: bounceIn .6s cubic-bezier(.68,-.55,.265,1.55);
+  }
+  .animate-celebrate {
+    animation: celebrate .8s ease-out;
+  }
+
+  @keyframes shake {
+    10%,90% { transform: translate3d(-1px,0,0) }
+    20%,80% { transform: translate3d(2px,0,0) }
+    30%,50%,70% { transform: translate3d(-4px,0,0) }
+    40%,60% { transform: translate3d(4px,0,0) }
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(.3); opacity:0 }
+    50% { transform: scale(1.05) }
+    70% { transform: scale(.9) }
+    100% { transform: scale(1); opacity:1 }
+  }
+
+  @keyframes celebrate {
+    0%,100% { transform: scale(1) rotate(0) }
+    25%,75% { transform: scale(1.2) }
+    25% { rotate:-5deg }
+    75% { rotate:5deg }
+  }
+}
